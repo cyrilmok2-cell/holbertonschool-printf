@@ -5,9 +5,11 @@
 #include <unistd.h>
 
 int _printf(const char *format, ...);
+int handle_specifier(char spec, va_list args);
 int _putchar(char c);
 int print_char(va_list args);
 int print_string(va_list args);
+int print_number(unsigned int n);
 int print_int(va_list args);
 
-#endif
+#endif /* MAIN_H */

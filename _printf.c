@@ -5,10 +5,12 @@
  * @spec: format specifier character
  * @args: va_list of arguments
  *
- * Return: number of characters printed
+ * Return: number of characters printed, or -1 on error
  */
 int handle_specifier(char spec, va_list args)
 {
+	int r1, r2;
+
 	if (spec == 'c')
 		return (print_char(args));
 	if (spec == 's')
@@ -18,11 +20,14 @@ int handle_specifier(char spec, va_list args)
 	if (spec == 'd' || spec == 'i')
 		return (print_int(args));
 
-	_putchar('%');
-	_putchar(spec);
+	r1 = _putchar('%');
+	if (r1 == -1)
+		return (-1);
+	r2 = _putchar(spec);
+	if (r2 == -1)
+		return (-1);
 	return (2);
 }
-
 
 /**
  * _printf - produces output according to a format
@@ -33,7 +38,7 @@ int handle_specifier(char spec, va_list args)
 int _printf(const char *format, ...)
 {
 	va_list args;
-	int i = 0, count = 0;
+	int i = 0, count = 0, ret;
 
 	if (format == NULL)
 		return (-1);
@@ -49,12 +54,18 @@ int _printf(const char *format, ...)
 				va_end(args);
 				return (-1);
 			}
-			count += handle_specifier(format[i], args);
+			ret = handle_specifier(format[i], args);
 		}
 		else
 		{
-			count += _putchar(format[i]);
+			ret = _putchar(format[i]);
 		}
+		if (ret == -1)
+		{
+			va_end(args);
+			return (-1);
+		}
+		count += ret;
 		i++;
 	}
 	va_end(args);
